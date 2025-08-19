@@ -1,0 +1,1784 @@
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title>cmd: Go Coverage Report</title>
+		<style>
+			body {
+				background: black;
+				color: rgb(80, 80, 80);
+			}
+			body, pre, #legend span {
+				font-family: Menlo, monospace;
+				font-weight: bold;
+			}
+			#topbar {
+				background: black;
+				position: fixed;
+				top: 0; left: 0; right: 0;
+				height: 42px;
+				border-bottom: 1px solid rgb(80, 80, 80);
+			}
+			#content {
+				margin-top: 50px;
+			}
+			#nav, #legend {
+				float: left;
+				margin-left: 10px;
+			}
+			#legend {
+				margin-top: 12px;
+			}
+			#nav {
+				margin-top: 10px;
+			}
+			#legend span {
+				margin: 0 5px;
+			}
+			.cov0 { color: rgb(192, 0, 0) }
+.cov1 { color: rgb(128, 128, 128) }
+.cov2 { color: rgb(116, 140, 131) }
+.cov3 { color: rgb(104, 152, 134) }
+.cov4 { color: rgb(92, 164, 137) }
+.cov5 { color: rgb(80, 176, 140) }
+.cov6 { color: rgb(68, 188, 143) }
+.cov7 { color: rgb(56, 200, 146) }
+.cov8 { color: rgb(44, 212, 149) }
+.cov9 { color: rgb(32, 224, 152) }
+.cov10 { color: rgb(20, 236, 155) }
+
+		</style>
+	</head>
+	<body>
+		<div id="topbar">
+			<div id="nav">
+				<select id="files">
+				
+				<option value="file0">github.com/davidmontoyago/pulumi-gcp-vertex-model-deployment/cmd/main.go (0.0%)</option>
+				
+				<option value="file1">github.com/davidmontoyago/pulumi-gcp-vertex-model-deployment/pkg/resources/endpointreads.go (84.2%)</option>
+				
+				<option value="file2">github.com/davidmontoyago/pulumi-gcp-vertex-model-deployment/pkg/resources/inputs.go (0.0%)</option>
+				
+				<option value="file3">github.com/davidmontoyago/pulumi-gcp-vertex-model-deployment/pkg/resources/modelreads.go (93.8%)</option>
+				
+				<option value="file4">github.com/davidmontoyago/pulumi-gcp-vertex-model-deployment/pkg/resources/modelupdates.go (93.2%)</option>
+				
+				<option value="file5">github.com/davidmontoyago/pulumi-gcp-vertex-model-deployment/pkg/resources/provider.go (50.9%)</option>
+				
+				<option value="file6">github.com/davidmontoyago/pulumi-gcp-vertex-model-deployment/pkg/resources/pulumi.go (60.0%)</option>
+				
+				<option value="file7">github.com/davidmontoyago/pulumi-gcp-vertex-model-deployment/pkg/services/client.go (0.0%)</option>
+				
+				<option value="file8">github.com/davidmontoyago/pulumi-gcp-vertex-model-deployment/pkg/services/modeldelete.go (0.0%)</option>
+				
+				<option value="file9">github.com/davidmontoyago/pulumi-gcp-vertex-model-deployment/pkg/services/modelendpointdeploy.go (0.0%)</option>
+				
+				<option value="file10">github.com/davidmontoyago/pulumi-gcp-vertex-model-deployment/pkg/services/modelendpointget.go (0.0%)</option>
+				
+				<option value="file11">github.com/davidmontoyago/pulumi-gcp-vertex-model-deployment/pkg/services/modelendpointundeploy.go (0.0%)</option>
+				
+				<option value="file12">github.com/davidmontoyago/pulumi-gcp-vertex-model-deployment/pkg/services/modelget.go (0.0%)</option>
+				
+				<option value="file13">github.com/davidmontoyago/pulumi-gcp-vertex-model-deployment/pkg/services/modelupload.go (0.0%)</option>
+				
+				</select>
+			</div>
+			<div id="legend">
+				<span>not tracked</span>
+			
+				<span class="cov0">no coverage</span>
+				<span class="cov1">low coverage</span>
+				<span class="cov2">*</span>
+				<span class="cov3">*</span>
+				<span class="cov4">*</span>
+				<span class="cov5">*</span>
+				<span class="cov6">*</span>
+				<span class="cov7">*</span>
+				<span class="cov8">*</span>
+				<span class="cov9">*</span>
+				<span class="cov10">high coverage</span>
+			
+			</div>
+		</div>
+		<div id="content">
+		
+		<pre class="file" id="file0" style="display: none">// Package main provides the entry point for the pulumi-gcp-vertex-model-deployment provider.
+package main
+
+import (
+        "context"
+        "fmt"
+        "os"
+
+        "github.com/pulumi/pulumi-go-provider/infer"
+
+        "github.com/davidmontoyago/pulumi-gcp-vertex-model-deployment/pkg/resources"
+        "github.com/davidmontoyago/pulumi-gcp-vertex-model-deployment/pkg/version"
+)
+
+func main() <span class="cov0" title="0">{
+        provider, err := infer.NewProviderBuilder().
+                WithResources(
+                        infer.Resource(&amp;resources.VertexModelDeployment{}),
+                ).
+                WithNamespace("davidmontoyago").
+                WithDisplayName("pulumi-gcp-vertex-model-deployment").
+                WithLicense("Apache-2.0").
+                WithKeywords("pulumi", "gcp", "vertex", "model").
+                WithDescription("Deploy AI models to Vertex endpoints").
+                WithRepository("github.com/davidmontoyago/pulumi-gcp-vertex-model-deployment").
+                WithPluginDownloadURL("github://api.github.com/davidmontoyago/pulumi-gcp-vertex-model-deployment").
+                Build()
+
+        if err != nil </span><span class="cov0" title="0">{
+                fmt.Fprintf(os.Stderr, "Error building provider: %s", err.Error())
+                os.Exit(1)
+        }</span>
+
+        // Name of the pulumi plugin.
+        <span class="cov0" title="0">pluginName := "gcp-vertex-model-deployment"
+        err = provider.Run(context.Background(), pluginName, version.Version)
+        if err != nil </span><span class="cov0" title="0">{
+                fmt.Fprintf(os.Stderr, "Error running provider: %s", err.Error())
+                os.Exit(1)
+        }</span>
+}
+</pre>
+		
+		<pre class="file" id="file1" style="display: none">package resources
+
+import (
+        "context"
+
+        "github.com/davidmontoyago/pulumi-gcp-vertex-model-deployment/pkg/services"
+        "github.com/pulumi/pulumi-go-provider/infer"
+)
+
+func readEndpointModel(ctx context.Context,
+        endpointClient services.VertexEndpointClient,
+        req infer.ReadRequest[VertexModelDeploymentArgs, VertexModelDeploymentState],
+        state *VertexModelDeploymentState) error <span class="cov10" title="2">{
+
+        endpointGetter := services.NewVertexEndpointModelGetter(endpointClient, req.State.ProjectID, req.State.Region)
+        endpoint, foundDeployedModel, err := endpointGetter.Get(ctx, req.State.EndpointName, req.State.DeployedModelID)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+
+        <span class="cov10" title="2">if foundDeployedModel == nil </span><span class="cov0" title="0">{
+                // Model is no longer deployed - return empty response to indicate resource doesn't exist
+                return nil
+        }</span>
+
+        // Update state with current endpoint and deployed model information
+        <span class="cov10" title="2">state.EndpointName = endpoint.Name
+        state.DeployedModelID = foundDeployedModel.Id
+
+        // Update endpoint deployment configuration with current values if available
+        if state.EndpointModelDeployment == nil </span><span class="cov0" title="0">{
+                return nil
+        }</span>
+
+        // Extract current deployment configuration from the deployed model
+        <span class="cov10" title="2">if dedicatedResources := foundDeployedModel.GetDedicatedResources(); dedicatedResources != nil </span><span class="cov10" title="2">{
+                if machineSpec := dedicatedResources.MachineSpec; machineSpec != nil </span><span class="cov10" title="2">{
+                        state.EndpointModelDeployment.MachineType = machineSpec.MachineType
+                }</span>
+                <span class="cov10" title="2">state.EndpointModelDeployment.MinReplicas = int(dedicatedResources.MinReplicaCount)
+                state.EndpointModelDeployment.MaxReplicas = int(dedicatedResources.MaxReplicaCount)</span>
+        }
+
+        // Update traffic percentage from endpoint's traffic split if available
+        <span class="cov10" title="2">if endpoint.TrafficSplit != nil </span><span class="cov10" title="2">{
+                if trafficPercent, exists := endpoint.TrafficSplit[foundDeployedModel.Id]; exists </span><span class="cov10" title="2">{
+                        state.EndpointModelDeployment.TrafficPercent = int(trafficPercent)
+                }</span>
+        }
+
+        <span class="cov10" title="2">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file2" style="display: none">// Package resources provides Pulumi resource implementations for GCP Vertex model upload to the registry and endpoint deployment.
+package resources
+
+import "github.com/pulumi/pulumi-go-provider/infer"
+
+// VertexModelDeploymentArgs defines the input arguments for creating a Vertex AI model deployment.
+type VertexModelDeploymentArgs struct {
+        ProjectID     string `pulumi:"projectId"`
+        Region        string `pulumi:"region"`
+        ModelImageURL string `pulumi:"modelImageUrl"`
+
+        ModelArtifactsBucketURI          string `pulumi:"modelArtifactsBucketUri,optional"`
+        ModelPredictionInputSchemaURI    string `pulumi:"modelPredictionInputSchemaUri,optional"`
+        ModelPredictionOutputSchemaURI   string `pulumi:"modelPredictionOutputSchemaUri,optional"`
+        ModelPredictionBehaviorSchemaURI string `pulumi:"modelPredictionBehaviorSchemaUri,optional"`
+        // If ModelImage is pointing to a private registry, this service account
+        // must have read access to the registry.
+        ServiceAccount string `pulumi:"serviceAccount"`
+
+        // Path on the container to send prediction requests to.
+        // Not required for Endpoints.
+        PredictRoute string `pulumi:"predictRoute,optional"`
+        // Path on the container to send health requests to.
+        // Not required for Endpoints.
+        HealthRoute string `pulumi:"healthRoute,optional"`
+
+        Args    []string          `pulumi:"args,optional"`
+        EnvVars map[string]string `pulumi:"env,optional"`
+        Port    int32             `pulumi:"port,optional"`
+
+        // Target endpoint for the model deployment.
+        //
+        // Set only when serving the model on a Vertex AI Endpoint.
+        // Deploying a custom or dockerized model to a Vertex AI Endpoint is not yet supported
+        // by Terraform nor the Pulumi Google Cloud Native provider, hence, this custom provider
+        // exists.
+        // See: https://github.com/hashicorp/terraform-provider-google/issues/15303
+        //
+        // When deploying the model as a Batched Prediction Job, this field must be
+        // unset and the batch job must be created using the Pulumi Google Cloud Native
+        // provider.
+        EndpointModelDeployment *EndpointModelDeploymentArgs `pulumi:"endpointModelDeployment,optional"`
+
+        Labels map[string]string `pulumi:"labels,optional"`
+}
+
+// EndpointModelDeploymentArgs defines the input arguments for deploying an
+// uploaded model to a Vertex AI endpoint.
+type EndpointModelDeploymentArgs struct {
+        EndpointID              string `pulumi:"endpointId"`
+        MachineType             string `pulumi:"machineType,optional"`
+        AcceleratorType         string `pulumi:"acceleratorType,optional"`
+        AcceleratorCount        int32  `pulumi:"acceleratorCount,optional"`
+        MinReplicas             int    `pulumi:"minReplicas,optional"`
+        MaxReplicas             int    `pulumi:"maxReplicas,optional"`
+        TrafficPercent          int    `pulumi:"trafficPercent,optional"`
+        DisableContainerLogging bool   `pulumi:"disableContainerLogging,optional"`
+        EnableAccessLogging     bool   `pulumi:"enableAccessLogging,optional"`
+        EnableSpotVMs           bool   `pulumi:"enableSpotVMs,optional"`
+}
+
+// Annotate provides metadata and default values for the VertexModelDeploymentArgs.
+func (args *VertexModelDeploymentArgs) Annotate(annotator infer.Annotator) <span class="cov0" title="0">{
+        annotator.Describe(&amp;args.ProjectID, "Google Cloud Project ID")
+        annotator.Describe(&amp;args.Region, "Google Cloud region")
+        annotator.Describe(&amp;args.ModelImageURL, "Vertex AI Image URL of a custom or prebuilt container model server. See: https://cloud.google.com/vertex-ai/docs/predictions/pre-built-containers")
+        annotator.Describe(&amp;args.ModelArtifactsBucketURI, "Bucket URI to the model artifacts. For instance, gs://my-bucket/my-model-artifacts/ - See: https://cloud.google.com/vertex-ai/docs/training/exporting-model-artifacts")
+        annotator.Describe(&amp;args.ModelPredictionInputSchemaURI, "Bucket URI to the schema for the model input")
+        annotator.Describe(&amp;args.ModelPredictionOutputSchemaURI, "Bucket URI to the schema for the model output")
+        annotator.Describe(&amp;args.ModelPredictionBehaviorSchemaURI, "Bucket URI to the schema for the model inference behavior")
+        annotator.Describe(&amp;args.ServiceAccount, "Service account for the model. If ModelImage is pointing to a private registry, this service account must have read access to the registry.")
+        annotator.Describe(&amp;args.Args, "Dockerized model server command line arguments")
+        annotator.Describe(&amp;args.EnvVars, "Environment variables")
+        annotator.Describe(&amp;args.Port, "Port for the model server. Defaults to 8080.")
+        annotator.Describe(&amp;args.EndpointModelDeployment, "Configuration for deploying the model to a Vertex AI endpoint. Leave empty to upload model only for batched predictions.")
+        annotator.Describe(&amp;args.Labels, "Labels for the deployment")
+}</span>
+
+// Annotate provides metadata and default values for the EndpointModelDeploymentArgs.
+func (args *EndpointModelDeploymentArgs) Annotate(annotator infer.Annotator) <span class="cov0" title="0">{
+        annotator.Describe(&amp;args.EndpointID, "Vertex AI Endpoint ID")
+        annotator.Describe(&amp;args.MachineType, "Machine type for deployment")
+        annotator.Describe(&amp;args.AcceleratorType, "Accelerator type for endpoint deployment. Defaults to ACCELERATOR_TYPE_UNSPECIFIED. E.g.: NVIDIA_TESLA_P4, NVIDIA_TESLA_T4")
+        annotator.Describe(&amp;args.AcceleratorCount, "Accelerator count for deployment")
+        annotator.Describe(&amp;args.MinReplicas, "Minimum number of replicas")
+        annotator.Describe(&amp;args.MaxReplicas, "Maximum number of replicas")
+        annotator.Describe(&amp;args.TrafficPercent, "Traffic percentage for this deployment")
+        annotator.Describe(&amp;args.DisableContainerLogging, "Disable container logging")
+        annotator.Describe(&amp;args.EnableAccessLogging, "Enable access logging")
+        annotator.Describe(&amp;args.EnableSpotVMs, "Enable spot VMs")
+
+        // Set defaults
+        annotator.SetDefault(&amp;args.MachineType, "n1-standard-8")
+        annotator.SetDefault(&amp;args.MinReplicas, 1)
+        annotator.SetDefault(&amp;args.MaxReplicas, 3)
+        annotator.SetDefault(&amp;args.TrafficPercent, 100)
+}</span>
+</pre>
+		
+		<pre class="file" id="file3" style="display: none">package resources
+
+import (
+        "context"
+        "fmt"
+
+        "github.com/davidmontoyago/pulumi-gcp-vertex-model-deployment/pkg/services"
+        "github.com/pulumi/pulumi-go-provider/infer"
+)
+
+func readRegistryModel(ctx context.Context,
+        modelClient services.VertexModelClient,
+        req infer.ReadRequest[VertexModelDeploymentArgs,
+                VertexModelDeploymentState], state *VertexModelDeploymentState) error <span class="cov10" title="3">{
+
+        modelGetter := services.NewVertexModelGet(ctx, modelClient, req.State.ModelName)
+        model, err := modelGetter.Get(ctx, req.State.ModelName)
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to get model: %w", err)
+        }</span>
+
+        // Update state with current model values
+        <span class="cov10" title="3">state.ModelName = model.Name
+        state.ModelArtifactsBucketURI = model.ArtifactUri
+        state.Labels = model.Labels
+
+        // Safely access ContainerSpec fields
+        if model.ContainerSpec != nil </span><span class="cov10" title="3">{
+                state.ModelImageURL = model.ContainerSpec.ImageUri
+                state.PredictRoute = model.ContainerSpec.PredictRoute
+                state.HealthRoute = model.ContainerSpec.HealthRoute
+        }</span>
+
+        // Read schema URIs if available.
+        <span class="cov10" title="3">if model.PredictSchemata != nil </span><span class="cov10" title="3">{
+                // These are immutable and should be ignored during updates.
+                // URI given on output will be immutable and probably different,
+                // including the URI scheme, than the one given on input.
+                // See: https://cloud.google.com/vertex-ai/docs/reference/rest/v1/PredictSchemata
+                state.ModelPredictionInputSchemaURI = model.PredictSchemata.InstanceSchemaUri
+                state.ModelPredictionOutputSchemaURI = model.PredictSchemata.PredictionSchemaUri
+                state.ModelPredictionBehaviorSchemaURI = model.PredictSchemata.ParametersSchemaUri
+        }</span>
+
+        <span class="cov10" title="3">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file4" style="display: none">package resources
+
+import (
+        "context"
+        "fmt"
+
+        "cloud.google.com/go/aiplatform/apiv1/aiplatformpb"
+        "github.com/davidmontoyago/pulumi-gcp-vertex-model-deployment/pkg/services"
+        "github.com/pulumi/pulumi-go-provider/infer"
+        "google.golang.org/protobuf/types/known/fieldmaskpb"
+)
+
+func updateRegistryModel(ctx context.Context, req infer.UpdateRequest[VertexModelDeploymentArgs, VertexModelDeploymentState], modelClient services.VertexModelClient, updatePaths []string) (*aiplatformpb.Model, error) <span class="cov1" title="1">{
+        predictionSchema := &amp;aiplatformpb.PredictSchemata{}
+
+        if req.Inputs.ModelPredictionInputSchemaURI != "" </span><span class="cov1" title="1">{
+                predictionSchema.InstanceSchemaUri = req.Inputs.ModelPredictionInputSchemaURI
+        }</span>
+        <span class="cov1" title="1">if req.Inputs.ModelPredictionOutputSchemaURI != "" </span><span class="cov1" title="1">{
+                predictionSchema.PredictionSchemaUri = req.Inputs.ModelPredictionOutputSchemaURI
+        }</span>
+        <span class="cov1" title="1">if req.Inputs.ModelPredictionBehaviorSchemaURI != "" </span><span class="cov1" title="1">{
+                predictionSchema.ParametersSchemaUri = req.Inputs.ModelPredictionBehaviorSchemaURI
+        }</span>
+
+        // Build container spec (consistent with model creation)
+        <span class="cov1" title="1">containerSpec := &amp;aiplatformpb.ModelContainerSpec{
+                ImageUri: req.Inputs.ModelImageURL,
+                Args:     req.Inputs.Args,
+        }
+
+        // Add environment variables
+        envVars := []*aiplatformpb.EnvVar{}
+        for name, value := range req.Inputs.EnvVars </span><span class="cov7" title="3">{
+                envVars = append(envVars, &amp;aiplatformpb.EnvVar{
+                        Name:  name,
+                        Value: value,
+                })
+        }</span>
+        <span class="cov1" title="1">containerSpec.Env = envVars
+
+        // Add port configuration
+        modelServerPort := req.Inputs.Port
+        if modelServerPort == 0 </span><span class="cov0" title="0">{
+                modelServerPort = 8080
+        }</span>
+        <span class="cov1" title="1">containerSpec.Ports = []*aiplatformpb.Port{
+                {
+                        ContainerPort: modelServerPort,
+                },
+        }
+        if req.Inputs.PredictRoute != "" </span><span class="cov1" title="1">{
+                containerSpec.PredictRoute = req.Inputs.PredictRoute
+        }</span>
+        <span class="cov1" title="1">if req.Inputs.HealthRoute != "" </span><span class="cov1" title="1">{
+                containerSpec.HealthRoute = req.Inputs.HealthRoute
+        }</span>
+
+        <span class="cov1" title="1">updatedModel, err := modelClient.UpdateModel(ctx, &amp;aiplatformpb.UpdateModelRequest{
+                Model: &amp;aiplatformpb.Model{
+                        Name:            req.State.ModelName,
+                        DisplayName:     req.ID,                                           // Use resource ID as display name (consistent with creation)
+                        Description:     "Uploaded model for " + req.Inputs.ModelImageURL, // Consistent with creation
+                        Labels:          req.Inputs.Labels,
+                        ArtifactUri:     req.Inputs.ModelArtifactsBucketURI,
+                        ContainerSpec:   containerSpec,
+                        PredictSchemata: predictionSchema,
+                },
+                UpdateMask: &amp;fieldmaskpb.FieldMask{
+                        Paths: updatePaths,
+                },
+        })
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to update model: %w", err)
+        }</span>
+
+        <span class="cov1" title="1">return updatedModel, nil</span>
+}
+
+func setModelStateUpdates(req infer.UpdateRequest[VertexModelDeploymentArgs, VertexModelDeploymentState], updatedModel *aiplatformpb.Model) VertexModelDeploymentState <span class="cov1" title="1">{
+        updatedState := VertexModelDeploymentState{
+                VertexModelDeploymentArgs: req.Inputs,
+                DeployedModelID:           req.State.DeployedModelID,
+                ModelName:                 updatedModel.Name,
+                EndpointName:              req.State.EndpointName,
+                CreateTime:                req.State.CreateTime,
+        }
+
+        // Update state fields from the updated model response
+        if updatedModel.Labels != nil </span><span class="cov1" title="1">{
+                updatedState.Labels = updatedModel.Labels
+        }</span>
+
+        // Update ModelArtifactsBucketURI from the model response
+        <span class="cov1" title="1">if updatedModel.ArtifactUri != "" </span><span class="cov1" title="1">{
+                updatedState.ModelArtifactsBucketURI = updatedModel.ArtifactUri
+        }</span>
+
+        // Update container spec fields if available
+        <span class="cov1" title="1">if updatedModel.ContainerSpec != nil </span><span class="cov1" title="1">{
+                // ImageUri is immutable, requires replacement.
+                // See: https://cloud.google.com/vertex-ai/docs/reference/rest/v1/ModelContainerSpec
+
+                setContainerSpecStateUpdates(updatedModel, updatedState)
+        }</span>
+
+        // Update predict schemata fields if available
+        <span class="cov1" title="1">if updatedModel.PredictSchemata != nil </span><span class="cov1" title="1">{
+                if updatedModel.PredictSchemata.InstanceSchemaUri != "" </span><span class="cov1" title="1">{
+                        updatedState.ModelPredictionInputSchemaURI = updatedModel.PredictSchemata.InstanceSchemaUri
+                }</span>
+                <span class="cov1" title="1">if updatedModel.PredictSchemata.PredictionSchemaUri != "" </span><span class="cov1" title="1">{
+                        updatedState.ModelPredictionOutputSchemaURI = updatedModel.PredictSchemata.PredictionSchemaUri
+                }</span>
+                <span class="cov1" title="1">if updatedModel.PredictSchemata.ParametersSchemaUri != "" </span><span class="cov1" title="1">{
+                        updatedState.ModelPredictionBehaviorSchemaURI = updatedModel.PredictSchemata.ParametersSchemaUri
+                }</span>
+        }
+
+        <span class="cov1" title="1">return updatedState</span>
+}
+
+func setContainerSpecStateUpdates(updatedModel *aiplatformpb.Model, updatedState VertexModelDeploymentState) <span class="cov1" title="1">{
+        if updatedModel.ContainerSpec.PredictRoute != "" </span><span class="cov1" title="1">{
+                updatedState.PredictRoute = updatedModel.ContainerSpec.PredictRoute
+        }</span>
+        <span class="cov1" title="1">if updatedModel.ContainerSpec.HealthRoute != "" </span><span class="cov1" title="1">{
+                updatedState.HealthRoute = updatedModel.ContainerSpec.HealthRoute
+        }</span>
+
+        // Update container args
+        <span class="cov1" title="1">if len(updatedModel.ContainerSpec.Args) &gt; 0 </span><span class="cov1" title="1">{
+                updatedState.Args = updatedModel.ContainerSpec.Args
+        }</span>
+
+        // Update environment variables
+        <span class="cov1" title="1">if len(updatedModel.ContainerSpec.Env) &gt; 0 </span><span class="cov1" title="1">{
+                updatedState.EnvVars = make(map[string]string)
+                for _, env := range updatedModel.ContainerSpec.Env </span><span class="cov7" title="3">{
+                        updatedState.EnvVars[env.Name] = env.Value
+                }</span>
+        }
+
+        // Update port
+        <span class="cov1" title="1">if len(updatedModel.ContainerSpec.Ports) &gt; 0 </span><span class="cov1" title="1">{
+                updatedState.Port = updatedModel.ContainerSpec.Ports[0].ContainerPort
+        }</span>
+}
+
+func collectUpdates(req infer.UpdateRequest[VertexModelDeploymentArgs, VertexModelDeploymentState]) (bool, []string) <span class="cov1" title="1">{
+        needsUpdate := false
+        updatePathsMap := make(map[string]bool)
+
+        // Check if labels have changed
+        if !mapsEqual(req.Inputs.Labels, req.State.Labels) </span><span class="cov1" title="1">{
+                needsUpdate = true
+                updatePathsMap["labels"] = true
+        }</span>
+
+        // Check if ModelImageURL has changed (affects description and container spec)
+        <span class="cov1" title="1">if req.Inputs.ModelImageURL != req.State.ModelImageURL </span><span class="cov1" title="1">{
+                needsUpdate = true
+                updatePathsMap["description"] = true
+                updatePathsMap["container_spec"] = true
+        }</span>
+
+        // Check if ModelArtifactsBucketURI has changed
+        <span class="cov1" title="1">if req.Inputs.ModelArtifactsBucketURI != req.State.ModelArtifactsBucketURI </span><span class="cov1" title="1">{
+                needsUpdate = true
+                updatePathsMap["artifact_uri"] = true
+        }</span>
+
+        // Check if prediction schema URIs have changed
+        <span class="cov1" title="1">if req.Inputs.ModelPredictionInputSchemaURI != req.State.ModelPredictionInputSchemaURI ||
+                req.Inputs.ModelPredictionOutputSchemaURI != req.State.ModelPredictionOutputSchemaURI ||
+                req.Inputs.ModelPredictionBehaviorSchemaURI != req.State.ModelPredictionBehaviorSchemaURI </span><span class="cov1" title="1">{
+                needsUpdate = true
+                updatePathsMap["predict_schemata"] = true
+        }</span>
+
+        // Check if container routes have changed
+        <span class="cov1" title="1">if req.Inputs.PredictRoute != req.State.PredictRoute ||
+                req.Inputs.HealthRoute != req.State.HealthRoute </span><span class="cov1" title="1">{
+                needsUpdate = true
+                updatePathsMap["container_spec"] = true
+        }</span>
+
+        // Check if container args have changed
+        <span class="cov1" title="1">if !slicesEqual(req.Inputs.Args, req.State.Args) </span><span class="cov1" title="1">{
+                needsUpdate = true
+                updatePathsMap["container_spec"] = true
+        }</span>
+
+        // Check if environment variables have changed
+        <span class="cov1" title="1">if !mapsEqual(req.Inputs.EnvVars, req.State.EnvVars) </span><span class="cov1" title="1">{
+                needsUpdate = true
+                updatePathsMap["container_spec"] = true
+        }</span>
+
+        // Check if port has changed
+        <span class="cov1" title="1">if req.Inputs.Port != req.State.Port </span><span class="cov1" title="1">{
+                needsUpdate = true
+                updatePathsMap["container_spec"] = true
+        }</span>
+
+        // Convert map to slice
+        <span class="cov1" title="1">updatePaths := make([]string, 0, len(updatePathsMap))
+        for path := range updatePathsMap </span><span class="cov10" title="5">{
+                updatePaths = append(updatePaths, path)
+        }</span>
+
+        <span class="cov1" title="1">return needsUpdate, updatePaths</span>
+}
+
+// slicesEqual compares two string slices for equality
+func slicesEqual(a, b []string) bool <span class="cov1" title="1">{
+        if len(a) != len(b) </span><span class="cov1" title="1">{
+                return false
+        }</span>
+        <span class="cov0" title="0">for i, v := range a </span><span class="cov0" title="0">{
+                if v != b[i] </span><span class="cov0" title="0">{
+                        return false
+                }</span>
+        }
+
+        <span class="cov0" title="0">return true</span>
+}
+</pre>
+		
+		<pre class="file" id="file5" style="display: none">// Package resources provides Pulumi resource implementations for GCP Vertex AI model upload and deployment.
+package resources
+
+import (
+        "context"
+        "fmt"
+        "log"
+        "log/slog"
+        "strings"
+        "time"
+
+        p "github.com/pulumi/pulumi-go-provider"
+        "github.com/pulumi/pulumi-go-provider/infer"
+
+        "github.com/davidmontoyago/pulumi-gcp-vertex-model-deployment/pkg/services"
+)
+
+// VertexModelDeployment represents a Pulumi resource for deploying models to Vertex AI endpoints.
+type VertexModelDeployment struct{}
+
+// Compile-time interface compliance checks
+var _ infer.CustomCreate[VertexModelDeploymentArgs, VertexModelDeploymentState] = (*VertexModelDeployment)(nil)
+var _ infer.CustomRead[VertexModelDeploymentArgs, VertexModelDeploymentState] = (*VertexModelDeployment)(nil)
+var _ infer.CustomUpdate[VertexModelDeploymentArgs, VertexModelDeploymentState] = (*VertexModelDeployment)(nil)
+var _ infer.CustomDelete[VertexModelDeploymentState] = (*VertexModelDeployment)(nil)
+var _ infer.CustomDiff[VertexModelDeploymentArgs, VertexModelDeploymentState] = (*VertexModelDeployment)(nil)
+
+// Annotate provides metadata and descriptions for the VertexModelDeployment resource.
+func (VertexModelDeployment) Annotate(annotator infer.Annotator) <span class="cov0" title="0">{
+        annotator.Describe(&amp;VertexModelDeployment{}, "Deploys a model to a Vertex AI endpoint")
+}</span>
+
+// VertexModelDeploymentState represents the state of a deployed Vertex AI model.
+type VertexModelDeploymentState struct {
+        VertexModelDeploymentArgs
+        ModelName       string `pulumi:"modelName"`
+        DeployedModelID string `pulumi:"deployedModelId"`
+        EndpointName    string `pulumi:"endpointName"`
+        CreateTime      string `pulumi:"createTime"`
+}
+
+// Annotate provides metadata and descriptions for the VertexModelDeploymentState outputs.
+func (state *VertexModelDeploymentState) Annotate(annotator infer.Annotator) <span class="cov0" title="0">{
+        annotator.Describe(&amp;state.DeployedModelID, "ID of the deployed model")
+        annotator.Describe(&amp;state.EndpointName, "Full name of the endpoint")
+        annotator.Describe(&amp;state.CreateTime, "Creation timestamp")
+}</span>
+
+// Create implements the creation logic
+func (v VertexModelDeployment) Create(
+        ctx context.Context,
+        req infer.CreateRequest[VertexModelDeploymentArgs],
+) (infer.CreateResponse[VertexModelDeploymentState], error) <span class="cov3" title="2">{
+
+        state := VertexModelDeploymentState{
+                VertexModelDeploymentArgs: req.Inputs,
+        }
+
+        resourceID := fmt.Sprintf("%s-%s-%s", req.Inputs.ProjectID, req.Inputs.Region, req.Name)
+
+        if req.DryRun </span><span class="cov0" title="0">{
+                return infer.CreateResponse[VertexModelDeploymentState]{
+                        ID: resourceID,
+                }, nil
+        }</span>
+
+        <span class="cov3" title="2">modelClientFactory := v.getModelClientFactory()
+
+        modelClient, err := modelClientFactory(ctx, req.Inputs.Region)
+        if err != nil </span><span class="cov0" title="0">{
+                return infer.CreateResponse[VertexModelDeploymentState]{},
+                        fmt.Errorf("failed to create model client: %w", err)
+        }</span>
+        <span class="cov3" title="2">defer func() </span><span class="cov3" title="2">{
+                if closeErr := modelClient.Close(); closeErr != nil </span><span class="cov0" title="0">{
+                        log.Printf("failed to close model client: %v", closeErr)
+                }</span>
+        }()
+
+        // Create the model upload service
+        <span class="cov3" title="2">uploader := services.NewVertexModelUpload(ctx, modelClient, req.Inputs.ProjectID, req.Inputs.Region, req.Inputs.Labels)
+        defer func() </span><span class="cov3" title="2">{
+                if closeErr := uploader.Close(); closeErr != nil </span><span class="cov0" title="0">{
+                        log.Printf("failed to close model upload service: %v", closeErr)
+                }</span>
+        }()
+
+        // Upload the model
+        <span class="cov3" title="2">modelName, err := uploader.Upload(ctx, services.ModelUpload{
+                Name:                             req.Name,
+                ModelImageURL:                    req.Inputs.ModelImageURL,
+                ModelArtifactsBucketURI:          req.Inputs.ModelArtifactsBucketURI,
+                ModelPredictionInputSchemaURI:    req.Inputs.ModelPredictionInputSchemaURI,
+                ModelPredictionOutputSchemaURI:   req.Inputs.ModelPredictionOutputSchemaURI,
+                ModelPredictionBehaviorSchemaURI: req.Inputs.ModelPredictionBehaviorSchemaURI,
+                ServiceAccountEmail:              req.Inputs.ServiceAccount,
+                PredictRoute:                     req.Inputs.PredictRoute,
+                HealthRoute:                      req.Inputs.HealthRoute,
+                Args:                             req.Inputs.Args,
+                EnvVars:                          req.Inputs.EnvVars,
+                Port:                             req.Inputs.Port,
+        })
+        if err != nil </span><span class="cov0" title="0">{
+                return infer.CreateResponse[VertexModelDeploymentState]{},
+                        fmt.Errorf("failed to upload model: %w", err)
+        }</span>
+
+        <span class="cov3" title="2">state.ModelName = modelName
+        state.CreateTime = time.Now().Format(time.RFC3339)
+
+        // Only deploy to endpoint if endpoint deployment is configured
+        if isEndpointDeploymentEnabled(req.Inputs) </span><span class="cov1" title="1">{
+                endpointClientFactory := v.getEndpointClientFactory()
+                endpointClient, err := endpointClientFactory(ctx, req.Inputs.Region)
+                if err != nil </span><span class="cov0" title="0">{
+                        return infer.CreateResponse[VertexModelDeploymentState]{},
+                                fmt.Errorf("failed to create endpoint client: %w", err)
+                }</span>
+                <span class="cov1" title="1">defer func() </span><span class="cov1" title="1">{
+                        if closeErr := endpointClient.Close(); closeErr != nil </span><span class="cov0" title="0">{
+                                log.Printf("failed to close endpoint client: %v", closeErr)
+                        }</span>
+                }()
+
+                // Create the model deployment service
+                <span class="cov1" title="1">deployer := services.NewVertexModelDeploy(ctx, endpointClient, req.Inputs.ProjectID, req.Inputs.Region)
+                defer func() </span><span class="cov1" title="1">{
+                        if closeErr := deployer.Close(); closeErr != nil </span><span class="cov0" title="0">{
+                                log.Printf("failed to close endpoint model deployment service: %v", closeErr)
+                        }</span>
+                }()
+
+                // Deploy the model to the endpoint
+                <span class="cov1" title="1">endpointConfig := toEndpointDeploymentConfig(req.Inputs.EndpointModelDeployment)
+                deployedModelID, err := deployer.Deploy(
+                        ctx,
+                        modelName,
+                        req.Name,
+                        req.Inputs.ServiceAccount,
+                        endpointConfig,
+                )
+                if err != nil </span><span class="cov0" title="0">{
+                        return infer.CreateResponse[VertexModelDeploymentState]{},
+                                fmt.Errorf("failed to deploy model: %w", err)
+                }</span>
+
+                <span class="cov1" title="1">state.DeployedModelID = deployedModelID
+                state.EndpointName = req.Inputs.EndpointModelDeployment.EndpointID</span>
+        }
+
+        <span class="cov3" title="2">return infer.CreateResponse[VertexModelDeploymentState]{
+                ID:     resourceID,
+                Output: state,
+        }, nil</span>
+}
+
+// Delete implements the deletion logic
+func (v VertexModelDeployment) Delete(
+        ctx context.Context,
+        req infer.DeleteRequest[VertexModelDeploymentState],
+) (infer.DeleteResponse, error) <span class="cov6" title="4">{
+
+        // Only undeploy from endpoint if the model was deployed to an endpoint
+        if req.State.DeployedModelID != "" &amp;&amp; req.State.EndpointName != "" </span><span class="cov3" title="2">{
+                // Create endpoint client using the factory
+                endpointClientFactory := v.getEndpointClientFactory()
+                endpointClient, err := endpointClientFactory(ctx, req.State.Region)
+                if err != nil </span><span class="cov0" title="0">{
+                        return infer.DeleteResponse{}, fmt.Errorf("failed to create endpoint client for undeployment: %w", err)
+                }</span>
+                <span class="cov3" title="2">defer func() </span><span class="cov3" title="2">{
+                        if closeErr := endpointClient.Close(); closeErr != nil </span><span class="cov0" title="0">{
+                                log.Printf("failed to close endpoint client for undeployment: %v", closeErr)
+                        }</span>
+                }()
+
+                <span class="cov3" title="2">undeployer := services.NewVertexModelUndeploy(ctx, endpointClient, req.State.ProjectID, req.State.Region)
+                err = undeployer.Undeploy(ctx, req.State.EndpointName, req.State.DeployedModelID)
+                if err != nil </span><span class="cov0" title="0">{
+                        return infer.DeleteResponse{}, fmt.Errorf("failed to undeploy model: %w", err)
+                }</span>
+        }
+
+        // After undeploying, delete the model
+        <span class="cov6" title="4">modelClientFactory := v.getModelClientFactory()
+        modelClient, err := modelClientFactory(ctx, req.State.Region)
+        if err != nil </span><span class="cov0" title="0">{
+                return infer.DeleteResponse{}, fmt.Errorf("failed to create model client: %w", err)
+        }</span>
+        <span class="cov6" title="4">defer func() </span><span class="cov6" title="4">{
+                if closeErr := modelClient.Close(); closeErr != nil </span><span class="cov0" title="0">{
+                        log.Printf("failed to close model client: %v", closeErr)
+                }</span>
+        }()
+
+        <span class="cov6" title="4">deleter := services.NewVertexModelDelete(ctx, modelClient, req.State.ProjectID, req.State.Region)
+        err = deleter.Delete(ctx, req.State.ModelName)
+        if err != nil </span><span class="cov0" title="0">{
+                return infer.DeleteResponse{}, fmt.Errorf("failed to delete model: %w", err)
+        }</span>
+
+        <span class="cov6" title="4">return infer.DeleteResponse{}, nil</span>
+}
+
+// Update implements the update logic
+func (v VertexModelDeployment) Update(
+        ctx context.Context,
+        req infer.UpdateRequest[VertexModelDeploymentArgs, VertexModelDeploymentState],
+) (infer.UpdateResponse[VertexModelDeploymentState], error) <span class="cov1" title="1">{
+
+        // Handle dry run - return the updated state without actually making changes
+        if req.DryRun </span><span class="cov0" title="0">{
+                return infer.UpdateResponse[VertexModelDeploymentState]{
+                        Output: VertexModelDeploymentState{
+                                VertexModelDeploymentArgs: req.Inputs,
+                                DeployedModelID:           req.State.DeployedModelID,
+                                ModelName:                 req.State.ModelName,
+                                EndpointName:              req.State.EndpointName,
+                                CreateTime:                req.State.CreateTime,
+                        },
+                }, nil
+        }</span>
+
+        // Check if any model properties actually need updating to avoid unnecessary API calls
+        <span class="cov1" title="1">needsUpdate, updatePaths := collectUpdates(req)
+
+        // If no updates are needed, return current state
+        if !needsUpdate </span><span class="cov0" title="0">{
+                return infer.UpdateResponse[VertexModelDeploymentState]{
+                        Output: req.State,
+                }, nil
+        }</span>
+
+        <span class="cov1" title="1">modelClientFactory := v.getModelClientFactory()
+        modelClient, err := modelClientFactory(ctx, req.State.Region)
+        if err != nil </span><span class="cov0" title="0">{
+                return infer.UpdateResponse[VertexModelDeploymentState]{}, fmt.Errorf("failed to create model client: %w", err)
+        }</span>
+        <span class="cov1" title="1">defer func() </span><span class="cov1" title="1">{
+                if closeErr := modelClient.Close(); closeErr != nil </span><span class="cov0" title="0">{
+                        log.Printf("failed to close model client: %v", closeErr)
+                }</span>
+        }()
+
+        // Build prediction schema (consistent with model creation)
+        <span class="cov1" title="1">updatedModel, err := updateRegistryModel(ctx, req, modelClient, updatePaths)
+        if err != nil </span><span class="cov0" title="0">{
+                return infer.UpdateResponse[VertexModelDeploymentState]{}, fmt.Errorf("failed to update registry model: %w", err)
+        }</span>
+
+        // Create updated state with the response from the API
+        <span class="cov1" title="1">updatedState := setModelStateUpdates(req, updatedModel)
+
+        // TODO update endpoint model deployment
+
+        return infer.UpdateResponse[VertexModelDeploymentState]{
+                Output: updatedState,
+        }, nil</span>
+}
+
+// Read implements the read logic for drift detection
+func (v VertexModelDeployment) Read(
+        ctx context.Context,
+        req infer.ReadRequest[VertexModelDeploymentArgs, VertexModelDeploymentState],
+) (infer.ReadResponse[VertexModelDeploymentArgs, VertexModelDeploymentState], error) <span class="cov5" title="3">{
+
+        // Validate that we have the minimum required information to read the resource
+        if req.ID == "" </span><span class="cov0" title="0">{
+                return infer.ReadResponse[VertexModelDeploymentArgs, VertexModelDeploymentState]{},
+                        fmt.Errorf("resource ID is required for read operation")
+        }</span>
+
+        // Create a copy of the current state to modify
+        <span class="cov5" title="3">state := req.State
+
+        // Always attempt to read the model if we have a model name
+        if req.State.ModelName == "" </span><span class="cov0" title="0">{
+                return infer.ReadResponse[VertexModelDeploymentArgs, VertexModelDeploymentState]{},
+                        fmt.Errorf("model name is required in state to read the resource")
+        }</span>
+
+        <span class="cov5" title="3">modelClientFactory := v.getModelClientFactory()
+        modelClient, err := modelClientFactory(ctx, req.State.Region)
+        if err != nil </span><span class="cov0" title="0">{
+                // If we can't create the client, don't assume the resource is gone
+                return infer.ReadResponse[VertexModelDeploymentArgs, VertexModelDeploymentState]{},
+                        fmt.Errorf("failed to create model client: %w", err)
+        }</span>
+        <span class="cov5" title="3">defer func() </span><span class="cov5" title="3">{
+                if err := modelClient.Close(); err != nil </span><span class="cov0" title="0">{
+                        log.Printf("failed to close model client: %v", err)
+                }</span>
+        }()
+
+        <span class="cov5" title="3">err = readRegistryModel(ctx, modelClient, req, &amp;state)
+        if err != nil </span><span class="cov0" title="0">{
+                // Check if this is a "not found" error specifically
+                // If the model truly doesn't exist, return empty response
+                // Otherwise, return the error
+                if isResourceNotFoundError(err) </span><span class="cov0" title="0">{
+                        slog.Warn("Model no longer exists", "modelName", req.State.ModelName)
+
+                        return infer.ReadResponse[VertexModelDeploymentArgs, VertexModelDeploymentState]{}, nil
+                }</span>
+
+                <span class="cov0" title="0">return infer.ReadResponse[VertexModelDeploymentArgs, VertexModelDeploymentState]{},
+                        fmt.Errorf("failed to read model from registry: %w", err)</span>
+        }
+
+        <span class="cov5" title="3">if req.State.DeployedModelID != "" &amp;&amp; req.State.EndpointName != "" </span><span class="cov3" title="2">{
+                // Read the endpoint if model is deployed to an endpoint
+
+                endpointClientFactory := v.getEndpointClientFactory()
+                endpointClient, err := endpointClientFactory(ctx, req.State.Region)
+                if err != nil </span><span class="cov0" title="0">{
+                        return infer.ReadResponse[VertexModelDeploymentArgs, VertexModelDeploymentState]{}, fmt.Errorf("failed to create endpoint client: %w", err)
+                }</span>
+                <span class="cov3" title="2">defer func() </span><span class="cov3" title="2">{
+                        if closeErr := endpointClient.Close(); closeErr != nil </span><span class="cov0" title="0">{
+                                log.Printf("failed to close endpoint client: %v", closeErr)
+                        }</span>
+                }()
+
+                <span class="cov3" title="2">err = readEndpointModel(ctx, endpointClient, req, &amp;state)
+                if err != nil </span><span class="cov0" title="0">{
+                        return infer.ReadResponse[VertexModelDeploymentArgs, VertexModelDeploymentState]{}, fmt.Errorf("failed to read model endpoint: %w", err)
+                }</span>
+        }
+
+        <span class="cov5" title="3">return infer.ReadResponse[VertexModelDeploymentArgs, VertexModelDeploymentState]{
+                ID:     req.ID,
+                Inputs: req.Inputs,
+                State:  state,
+        }, nil</span>
+}
+
+// Diff implements the diff logic to control what changes require replacement vs update
+func (v VertexModelDeployment) Diff(
+        _ context.Context,
+        req infer.DiffRequest[VertexModelDeploymentArgs, VertexModelDeploymentState],
+) (p.DiffResponse, error) <span class="cov0" title="0">{
+
+        diff := p.DiffResponse{
+                HasChanges:   false,
+                DetailedDiff: make(map[string]p.PropertyDiff),
+        }
+
+        // Properties that require replacement (immutable)
+        immutableProperties := map[string]bool{
+                "projectId": true,
+                "region":    true,
+        }
+
+        // Check ProjectID
+        if req.Inputs.ProjectID != req.State.ProjectID </span><span class="cov0" title="0">{
+                diff.HasChanges = true
+                if immutableProperties["projectId"] </span><span class="cov0" title="0">{
+                        diff.DetailedDiff["projectId"] = p.PropertyDiff{
+                                Kind:      p.UpdateReplace,
+                                InputDiff: true,
+                        }
+                }</span> else<span class="cov0" title="0"> {
+                        diff.DetailedDiff["projectId"] = p.PropertyDiff{
+                                Kind:      p.Update,
+                                InputDiff: true,
+                        }
+                }</span>
+        }
+
+        // Check Region
+        <span class="cov0" title="0">if req.Inputs.Region != req.State.Region </span><span class="cov0" title="0">{
+                diff.HasChanges = true
+                if immutableProperties["region"] </span><span class="cov0" title="0">{
+                        diff.DetailedDiff["region"] = p.PropertyDiff{
+                                Kind:      p.UpdateReplace,
+                                InputDiff: true,
+                        }
+                }</span> else<span class="cov0" title="0"> {
+                        diff.DetailedDiff["region"] = p.PropertyDiff{
+                                Kind:      p.Update,
+                                InputDiff: true,
+                        }
+                }</span>
+        }
+
+        // Check ModelImageURL - this can be updated
+        <span class="cov0" title="0">if req.Inputs.ModelImageURL != req.State.ModelImageURL </span><span class="cov0" title="0">{
+                diff.HasChanges = true
+                diff.DetailedDiff["modelImageUrl"] = p.PropertyDiff{
+                        // Image URL is immutable, requires replacement of the model resource
+                        // See: https://cloud.google.com/vertex-ai/docs/reference/rest/v1/ModelContainerSpec
+                        Kind:      p.UpdateReplace,
+                        InputDiff: true,
+                }
+        }</span>
+
+        // Check ModelArtifactsBucketURI - this can be updated
+        <span class="cov0" title="0">if req.Inputs.ModelArtifactsBucketURI != req.State.ModelArtifactsBucketURI </span><span class="cov0" title="0">{
+                diff.HasChanges = true
+                diff.DetailedDiff["modelArtifactsBucketUri"] = p.PropertyDiff{
+                        Kind:      p.Update,
+                        InputDiff: true,
+                }
+        }</span>
+
+        // Prediction schema URIs are immutable
+        // See: https://cloud.google.com/vertex-ai/docs/reference/rest/v1/PredictSchemata
+
+        // Check service account - this can be updated
+        <span class="cov0" title="0">if req.Inputs.ServiceAccount != req.State.ServiceAccount </span><span class="cov0" title="0">{
+                diff.HasChanges = true
+                diff.DetailedDiff["serviceAccount"] = p.PropertyDiff{
+                        Kind:      p.Update,
+                        InputDiff: true,
+                }
+        }</span>
+
+        // Check route configurations - these can be updated
+        <span class="cov0" title="0">if req.Inputs.PredictRoute != req.State.PredictRoute </span><span class="cov0" title="0">{
+                diff.HasChanges = true
+                diff.DetailedDiff["predictRoute"] = p.PropertyDiff{
+                        Kind:      p.Update,
+                        InputDiff: true,
+                }
+        }</span>
+
+        <span class="cov0" title="0">if req.Inputs.HealthRoute != req.State.HealthRoute </span><span class="cov0" title="0">{
+                diff.HasChanges = true
+                diff.DetailedDiff["healthRoute"] = p.PropertyDiff{
+                        Kind:      p.Update,
+                        InputDiff: true,
+                }
+        }</span>
+
+        // Check labels - these can be updated
+        <span class="cov0" title="0">if !mapsEqual(req.Inputs.Labels, req.State.Labels) </span><span class="cov0" title="0">{
+                diff.HasChanges = true
+                diff.DetailedDiff["labels"] = p.PropertyDiff{
+                        Kind:      p.Update,
+                        InputDiff: true,
+                }
+        }</span>
+
+        // Check endpoint model deployment configuration - this can be updated
+        <span class="cov0" title="0">if !endpointDeploymentEqual(req.Inputs.EndpointModelDeployment, req.State.EndpointModelDeployment) </span><span class="cov0" title="0">{
+                diff.HasChanges = true
+                diff.DetailedDiff["endpointModelDeployment"] = p.PropertyDiff{
+                        Kind:      p.Update,
+                        InputDiff: true,
+                }
+        }</span>
+
+        <span class="cov0" title="0">return diff, nil</span>
+}
+
+// testFactoryRegistry holds test factories for dependency injection during testing
+var testFactoryRegistry struct {
+        modelClientFactory    services.ModelClientFactory
+        endpointClientFactory services.EndpointClientFactory
+}
+
+// getModelClientFactory returns the model client factory, defaulting to production factory if nil.
+func (v VertexModelDeployment) getModelClientFactory() services.ModelClientFactory <span class="cov10" title="10">{
+        if testFactoryRegistry.modelClientFactory == nil </span><span class="cov0" title="0">{
+                return services.DefaultModelClientFactory
+        }</span>
+
+        <span class="cov10" title="10">return testFactoryRegistry.modelClientFactory</span>
+}
+
+// getEndpointClientFactory returns the endpoint client factory, defaulting to production factory if nil.
+func (v VertexModelDeployment) getEndpointClientFactory() services.EndpointClientFactory <span class="cov7" title="5">{
+        if testFactoryRegistry.endpointClientFactory == nil </span><span class="cov0" title="0">{
+                return services.DefaultEndpointClientFactory
+        }</span>
+
+        <span class="cov7" title="5">return testFactoryRegistry.endpointClientFactory</span>
+}
+
+// toEndpointDeploymentConfig converts EndpointModelDeploymentArgs to services.EndpointModelDeploymentConfig
+func toEndpointDeploymentConfig(args *EndpointModelDeploymentArgs) services.EndpointModelDeploymentConfig <span class="cov1" title="1">{
+        return services.EndpointModelDeploymentConfig{
+                EndpointID:              args.EndpointID,
+                MachineType:             args.MachineType,
+                AcceleratorType:         args.AcceleratorType,
+                AcceleratorCount:        args.AcceleratorCount,
+                MinReplicas:             safeIntToInt32(args.MinReplicas),
+                MaxReplicas:             safeIntToInt32(args.MaxReplicas),
+                TrafficPercent:          safeIntToInt32(args.TrafficPercent),
+                DisableContainerLogging: args.DisableContainerLogging,
+                EnableAccessLogging:     args.EnableAccessLogging,
+                EnableSpotVMs:           args.EnableSpotVMs,
+        }
+}</span>
+
+// isEndpointDeploymentEnabled checks if endpoint deployment is configured
+func isEndpointDeploymentEnabled(args VertexModelDeploymentArgs) bool <span class="cov3" title="2">{
+        return args.EndpointModelDeployment != nil &amp;&amp; args.EndpointModelDeployment.EndpointID != ""
+}</span>
+
+// mapsEqual checks if two string maps are equal
+func mapsEqual(a, b map[string]string) bool <span class="cov3" title="2">{
+        if len(a) != len(b) </span><span class="cov3" title="2">{
+                return false
+        }</span>
+        <span class="cov0" title="0">for k, v := range a </span><span class="cov0" title="0">{
+                if b[k] != v </span><span class="cov0" title="0">{
+                        return false
+                }</span>
+        }
+
+        <span class="cov0" title="0">return true</span>
+}
+
+// endpointDeploymentEqual checks if two EndpointModelDeploymentArgs are equal
+func endpointDeploymentEqual(inputDeployment, stateDeployment *EndpointModelDeploymentArgs) bool <span class="cov0" title="0">{
+        // Both nil
+        if inputDeployment == nil &amp;&amp; stateDeployment == nil </span><span class="cov0" title="0">{
+                return true
+        }</span>
+        // One nil, one not nil
+        <span class="cov0" title="0">if inputDeployment == nil || stateDeployment == nil </span><span class="cov0" title="0">{
+                return false
+        }</span>
+        // Compare all fields
+        <span class="cov0" title="0">return inputDeployment.EndpointID == stateDeployment.EndpointID &amp;&amp;
+                inputDeployment.MachineType == stateDeployment.MachineType &amp;&amp;
+                inputDeployment.AcceleratorType == stateDeployment.AcceleratorType &amp;&amp;
+                inputDeployment.AcceleratorCount == stateDeployment.AcceleratorCount &amp;&amp;
+                inputDeployment.MinReplicas == stateDeployment.MinReplicas &amp;&amp;
+                inputDeployment.MaxReplicas == stateDeployment.MaxReplicas &amp;&amp;
+                inputDeployment.TrafficPercent == stateDeployment.TrafficPercent &amp;&amp;
+                inputDeployment.DisableContainerLogging == stateDeployment.DisableContainerLogging &amp;&amp;
+                inputDeployment.EnableAccessLogging == stateDeployment.EnableAccessLogging &amp;&amp;
+                inputDeployment.EnableSpotVMs == stateDeployment.EnableSpotVMs</span>
+}
+
+// isResourceNotFoundError detects if the error indicates the resource doesn't exist
+func isResourceNotFoundError(err error) bool <span class="cov0" title="0">{
+        if err == nil </span><span class="cov0" title="0">{
+                return false
+        }</span>
+
+        <span class="cov0" title="0">errStr := err.Error()
+
+        return strings.Contains(errStr, "not found") ||
+                strings.Contains(errStr, "does not exist") ||
+                strings.Contains(errStr, "404")</span>
+}
+</pre>
+		
+		<pre class="file" id="file6" style="display: none">package resources
+
+import "math"
+
+// safeIntToInt32 safely converts an int to int32, clamping to int32 range
+func safeIntToInt32(value int) int32 <span class="cov10" title="3">{
+        if value &lt; math.MinInt32 </span><span class="cov0" title="0">{
+                return math.MinInt32
+        }</span>
+        <span class="cov10" title="3">if value &gt; math.MaxInt32 </span><span class="cov0" title="0">{
+                return math.MaxInt32
+        }</span>
+
+        <span class="cov10" title="3">return int32(value)</span>
+}
+</pre>
+		
+		<pre class="file" id="file7" style="display: none">package services
+
+import (
+        "context"
+        "fmt"
+
+        aiplatform "cloud.google.com/go/aiplatform/apiv1"
+        "cloud.google.com/go/aiplatform/apiv1/aiplatformpb"
+        gax "github.com/googleapis/gax-go/v2"
+        "google.golang.org/api/option"
+)
+
+// VertexModelClient interface defines operations for uploading models.
+type VertexModelClient interface {
+        UploadModel(ctx context.Context, req *aiplatformpb.UploadModelRequest, opts ...gax.CallOption) (*aiplatform.UploadModelOperation, error)
+        DeleteModel(ctx context.Context, req *aiplatformpb.DeleteModelRequest, opts ...gax.CallOption) (*aiplatform.DeleteModelOperation, error)
+        GetModel(ctx context.Context, req *aiplatformpb.GetModelRequest, opts ...gax.CallOption) (*aiplatformpb.Model, error)
+        UpdateModel(context.Context, *aiplatformpb.UpdateModelRequest, ...gax.CallOption) (*aiplatformpb.Model, error)
+        Close() error
+}
+
+// VertexEndpointClient interface defines operations for deploying models.
+type VertexEndpointClient interface {
+        DeployModel(ctx context.Context, req *aiplatformpb.DeployModelRequest, opts ...gax.CallOption) (*aiplatform.DeployModelOperation, error)
+        UndeployModel(ctx context.Context, req *aiplatformpb.UndeployModelRequest, opts ...gax.CallOption) (*aiplatform.UndeployModelOperation, error)
+        GetEndpoint(ctx context.Context, req *aiplatformpb.GetEndpointRequest, opts ...gax.CallOption) (*aiplatformpb.Endpoint, error)
+        Close() error
+}
+
+// ModelClientFactory function type for creating model clients
+type ModelClientFactory func(ctx context.Context, region string) (VertexModelClient, error)
+
+// EndpointClientFactory function type for creating endpoint clients
+type EndpointClientFactory func(ctx context.Context, region string) (VertexEndpointClient, error)
+
+// DefaultModelClientFactory creates the production GCP model client.
+//
+//nolint:ireturn // Returning interface for testability
+func DefaultModelClientFactory(ctx context.Context, region string) (VertexModelClient, error) <span class="cov0" title="0">{
+        // Regional endpoints require regional endpoints
+        apiEndpoint := fmt.Sprintf("%s-aiplatform.googleapis.com:443", region)
+        clientEndpointOpt := option.WithEndpoint(apiEndpoint)
+
+        // Create model client
+        modelClient, err := aiplatform.NewModelClient(ctx, clientEndpointOpt)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to create model client: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">return modelClient, nil</span>
+}
+
+// DefaultEndpointClientFactory creates the production GCP endpoint client.
+//
+//nolint:ireturn // Returning interface for testability
+func DefaultEndpointClientFactory(ctx context.Context, region string) (VertexEndpointClient, error) <span class="cov0" title="0">{
+        // Regional endpoints require regional endpoints
+        apiEndpoint := fmt.Sprintf("%s-aiplatform.googleapis.com:443", region)
+        clientEndpointOpt := option.WithEndpoint(apiEndpoint)
+
+        // Create endpoint client
+        endpointClient, err := aiplatform.NewEndpointClient(ctx, clientEndpointOpt)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to create endpoint client: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">return endpointClient, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file8" style="display: none">package services
+
+import (
+        "context"
+        "fmt"
+        "log"
+        "strings"
+
+        "cloud.google.com/go/aiplatform/apiv1/aiplatformpb"
+)
+
+// ModelDeleter allows deleting models from the registry.
+type ModelDeleter interface {
+        Delete(ctx context.Context, modelName string) error
+        Close() error
+}
+
+// VertexModelDelete implements the ModelDeleter interface for Vertex AI.
+type VertexModelDelete struct {
+        modelClient VertexModelClient
+        projectID   string
+        region      string
+}
+
+// NewVertexModelDelete creates a new VertexModelDelete with the provided model client.
+func NewVertexModelDelete(_ context.Context, modelClient VertexModelClient, projectID, region string) *VertexModelDelete <span class="cov0" title="0">{
+        return &amp;VertexModelDelete{
+                modelClient: modelClient,
+                projectID:   projectID,
+                region:      region,
+        }
+}</span>
+
+// Delete deletes a model from Vertex AI.
+func (d *VertexModelDelete) Delete(ctx context.Context, modelName string) error <span class="cov0" title="0">{
+        modelFullName := modelName
+        if !strings.HasPrefix(modelName, "projects/") </span><span class="cov0" title="0">{
+                modelFullName = fmt.Sprintf("projects/%s/locations/%s/models/%s",
+                        d.projectID, d.region, modelName)
+        }</span>
+        <span class="cov0" title="0">deleteReq := &amp;aiplatformpb.DeleteModelRequest{
+                Name: modelFullName,
+        }
+
+        deleteOperation, err := d.modelClient.DeleteModel(ctx, deleteReq)
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to delete model: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">if deleteOperation == nil </span><span class="cov0" title="0">{
+                log.Printf("Warning: model delete operation is nil?!? This must be a mocked client. Logging error and moving on.")
+        }</span> else<span class="cov0" title="0"> {
+                err = deleteOperation.Wait(ctx)
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("failed to wait for deletion: %w", err)
+                }</span>
+        }
+
+        <span class="cov0" title="0">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file9" style="display: none">// Package services provides implementations for GCP Vertex AI model and Endpoint deployment operations.
+package services
+
+import (
+        "context"
+        "fmt"
+        "log"
+        "time"
+
+        "cloud.google.com/go/aiplatform/apiv1/aiplatformpb"
+        gax "github.com/googleapis/gax-go/v2"
+)
+
+// EndpointModelDeploymentConfig holds configuration for deploying a model to an endpoint.
+type EndpointModelDeploymentConfig struct {
+        EndpointID       string
+        MachineType      string
+        AcceleratorType  string
+        AcceleratorCount int32
+        MinReplicas      int32
+        MaxReplicas      int32
+        TrafficPercent   int32
+
+        DisableContainerLogging bool
+        EnableAccessLogging     bool
+        EnableSpotVMs           bool
+}
+
+// ModelDeployer interface defines operations for deploying models.
+type ModelDeployer interface {
+        Deploy(ctx context.Context, modelName, displayName, serviceAccount string, endpointConfig EndpointModelDeploymentConfig) (string, error)
+        Close() error
+}
+
+// VertexModelDeploy implements the ModelDeployer interface for Vertex AI.
+type VertexModelDeploy struct {
+        endpointClient VertexEndpointClient
+        projectID      string
+        region         string
+}
+
+// NewVertexModelDeploy creates a new VertexModelDeploy with the provided endpoint client.
+func NewVertexModelDeploy(_ context.Context, endpointClient VertexEndpointClient, projectID, region string) *VertexModelDeploy <span class="cov0" title="0">{
+        return &amp;VertexModelDeploy{
+                endpointClient: endpointClient,
+                projectID:      projectID,
+                region:         region,
+        }
+}</span>
+
+// Deploy deploys a model to a Vertex AI endpoint and returns the deployed model ID.
+func (d *VertexModelDeploy) Deploy(ctx context.Context, modelName, displayName, serviceAccount string, endpointConfig EndpointModelDeploymentConfig) (string, error) <span class="cov0" title="0">{
+        // Build the deployment request
+        deployedModel := &amp;aiplatformpb.DeployedModel{
+                // Expected format: "projects/%s/locations/%s/models/%s"
+                Model:       modelName,
+                DisplayName: displayName,
+                PredictionResources: &amp;aiplatformpb.DeployedModel_DedicatedResources{
+                        DedicatedResources: &amp;aiplatformpb.DedicatedResources{
+                                MachineSpec: &amp;aiplatformpb.MachineSpec{
+                                        MachineType:      endpointConfig.MachineType,
+                                        AcceleratorType:  aiplatformpb.AcceleratorType(aiplatformpb.AcceleratorType_value[endpointConfig.AcceleratorType]),
+                                        AcceleratorCount: endpointConfig.AcceleratorCount,
+                                },
+                                MinReplicaCount: endpointConfig.MinReplicas,
+                                MaxReplicaCount: endpointConfig.MaxReplicas,
+                                Spot:            endpointConfig.EnableSpotVMs,
+                        },
+                },
+                DisableContainerLogging: endpointConfig.DisableContainerLogging,
+                EnableAccessLogging:     endpointConfig.EnableAccessLogging,
+        }
+
+        if serviceAccount != "" </span><span class="cov0" title="0">{
+                deployedModel.ServiceAccount = serviceAccount
+        }</span>
+
+        <span class="cov0" title="0">deployReq := &amp;aiplatformpb.DeployModelRequest{
+                Endpoint: fmt.Sprintf("projects/%s/locations/%s/endpoints/%s",
+                        d.projectID, d.region, endpointConfig.EndpointID),
+                DeployedModel: deployedModel,
+                TrafficSplit:  map[string]int32{},
+        }
+
+        // Set traffic split if specified
+        if endpointConfig.TrafficPercent &gt; 0 </span><span class="cov0" title="0">{
+                deployReq.TrafficSplit = map[string]int32{
+                        "0": endpointConfig.TrafficPercent,
+                }
+        }</span>
+
+        // Execute the deployment
+        <span class="cov0" title="0">deployOperation, err := d.endpointClient.DeployModel(ctx, deployReq)
+        if err != nil </span><span class="cov0" title="0">{
+                return "", fmt.Errorf("failed to deploy model: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">if deployOperation == nil </span><span class="cov0" title="0">{
+                log.Printf("Warning: deploy operation is nil?!? This must be a mocked client. Logging error and moving on.")
+
+                return "", nil
+        }</span>
+
+        // Wait for completion with timeout
+        <span class="cov0" title="0">result, err := deployOperation.Wait(ctx, gax.WithTimeout(10*time.Minute))
+        if err != nil </span><span class="cov0" title="0">{
+                return "", fmt.Errorf("failed to wait for deployment: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">return result.GetDeployedModel().GetId(), nil</span>
+}
+
+// Close closes the endpoint client.
+func (d *VertexModelDeploy) Close() error <span class="cov0" title="0">{
+        if d.endpointClient != nil </span><span class="cov0" title="0">{
+                if err := d.endpointClient.Close(); err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("failed to close endpoint client: %w", err)
+                }</span>
+        }
+
+        <span class="cov0" title="0">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file10" style="display: none">package services
+
+import (
+        "context"
+        "fmt"
+        "strings"
+
+        "cloud.google.com/go/aiplatform/apiv1/aiplatformpb"
+)
+
+// EndpointModelGetter allows getting endpoints and their deployed models from the registry.
+type EndpointModelGetter interface {
+        Get(ctx context.Context, endpointName, deployedModelID string) (*aiplatformpb.Endpoint, *aiplatformpb.DeployedModel, error)
+        Close() error
+}
+
+// VertexEndpointModelGetter implements the EndpointModelGetter interface for Vertex AI.
+type VertexEndpointModelGetter struct {
+        endpointClient VertexEndpointClient
+        projectID      string
+        region         string
+}
+
+// NewVertexEndpointModelGetter creates a new VertexEndpointModelGetter with the provided endpoint client.
+func NewVertexEndpointModelGetter(endpointClient VertexEndpointClient, projectID, region string) *VertexEndpointModelGetter <span class="cov0" title="0">{
+        return &amp;VertexEndpointModelGetter{
+                endpointClient: endpointClient,
+                projectID:      projectID,
+                region:         region,
+        }
+}</span>
+
+// Get retrieves an endpoint and finds the specified deployed model within it.
+// Returns the endpoint, the deployed model (if found), and any error.
+func (g *VertexEndpointModelGetter) Get(ctx context.Context, endpointName, deployedModelID string) (*aiplatformpb.Endpoint, *aiplatformpb.DeployedModel, error) <span class="cov0" title="0">{
+        endpointFullName := endpointName
+        if !strings.HasPrefix(endpointName, "projects/") </span><span class="cov0" title="0">{
+                endpointFullName = fmt.Sprintf("projects/%s/locations/%s/endpoints/%s",
+                        g.projectID, g.region, endpointName)
+        }</span>
+        <span class="cov0" title="0">getReq := &amp;aiplatformpb.GetEndpointRequest{
+                Name: endpointFullName,
+        }
+
+        endpoint, err := g.endpointClient.GetEndpoint(ctx, getReq)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, nil, fmt.Errorf("failed to get endpoint: %w", err)
+        }</span>
+
+        // Verify the deployed model still exists and update its properties
+        <span class="cov0" title="0">var foundDeployedModel *aiplatformpb.DeployedModel
+        for _, deployedModel := range endpoint.DeployedModels </span><span class="cov0" title="0">{
+                if deployedModel.Id == deployedModelID </span><span class="cov0" title="0">{
+                        foundDeployedModel = deployedModel
+
+                        break</span>
+                }
+        }
+
+        <span class="cov0" title="0">return endpoint, foundDeployedModel, nil</span>
+}
+
+// Close closes the endpoint client.
+func (g *VertexEndpointModelGetter) Close() error <span class="cov0" title="0">{
+        return g.endpointClient.Close()
+}</span>
+</pre>
+		
+		<pre class="file" id="file11" style="display: none">package services
+
+import (
+        "context"
+        "fmt"
+        "log"
+        "strings"
+
+        "cloud.google.com/go/aiplatform/apiv1/aiplatformpb"
+)
+
+// ModelUndeployer allows undeploying models from Vertex AI endpoints.
+type ModelUndeployer interface {
+        Undeploy(ctx context.Context, endpointName, deployedModelID string) error
+        Close() error
+}
+
+// VertexModelUndeploy implements the ModelUndeployer interface for Vertex AI.
+type VertexModelUndeploy struct {
+        endpointClient VertexEndpointClient
+        projectID      string
+        region         string
+}
+
+// NewVertexModelUndeploy creates a new VertexModelUndeploy with the provided endpoint client.
+func NewVertexModelUndeploy(_ context.Context, endpointClient VertexEndpointClient, projectID, region string) *VertexModelUndeploy <span class="cov0" title="0">{
+        return &amp;VertexModelUndeploy{
+                endpointClient: endpointClient,
+                projectID:      projectID,
+                region:         region,
+        }
+}</span>
+
+// Undeploy undeploys a model from an endpoint.
+func (u *VertexModelUndeploy) Undeploy(ctx context.Context, endpointName, deployedModelID string) error <span class="cov0" title="0">{
+        endpointFullName := endpointName
+        if !strings.HasPrefix(endpointName, "projects/") </span><span class="cov0" title="0">{
+                endpointFullName = fmt.Sprintf("projects/%s/locations/%s/endpoints/%s",
+                        u.projectID, u.region, endpointName)
+        }</span>
+        <span class="cov0" title="0">undeployReq := &amp;aiplatformpb.UndeployModelRequest{
+                Endpoint:        endpointFullName,
+                DeployedModelId: deployedModelID,
+        }
+
+        undeployOperation, err := u.endpointClient.UndeployModel(ctx, undeployReq)
+        if err != nil </span><span class="cov0" title="0">{
+                return fmt.Errorf("failed to undeploy model: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">if undeployOperation == nil </span><span class="cov0" title="0">{
+                log.Printf("Warning: model undeploy operation is nil?!? This must be a mocked client. Logging error and moving on.")
+        }</span> else<span class="cov0" title="0"> {
+                _, err = undeployOperation.Wait(ctx)
+                if err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("failed to wait for undeployment: %w", err)
+                }</span>
+        }
+
+        <span class="cov0" title="0">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file12" style="display: none">package services
+
+import (
+        "context"
+        "fmt"
+
+        "cloud.google.com/go/aiplatform/apiv1/aiplatformpb"
+)
+
+// ModelGetter allows getting models from the registry.
+type ModelGetter interface {
+        Get(ctx context.Context, modelName string) (*aiplatformpb.Model, error)
+        Close() error
+}
+
+// VertexModelGet implements the ModelGetter interface for Vertex AI.
+type VertexModelGet struct {
+        modelClient VertexModelClient
+        modelName   string
+}
+
+// NewVertexModelGet creates a new VertexModelGet with the provided model client.
+func NewVertexModelGet(_ context.Context, modelClient VertexModelClient, modelName string) *VertexModelGet <span class="cov0" title="0">{
+        return &amp;VertexModelGet{
+                modelClient: modelClient,
+                modelName:   modelName,
+        }
+}</span>
+
+// Get gets a model from Vertex AI.
+func (g *VertexModelGet) Get(ctx context.Context, modelName string) (*aiplatformpb.Model, error) <span class="cov0" title="0">{
+        getReq := &amp;aiplatformpb.GetModelRequest{
+                Name: modelName,
+        }
+
+        model, err := g.modelClient.GetModel(ctx, getReq)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, fmt.Errorf("failed to get model: %w", err)
+        }</span>
+
+        <span class="cov0" title="0">return model, nil</span>
+}
+
+// Close closes the model client.
+func (g *VertexModelGet) Close() error <span class="cov0" title="0">{
+        return g.modelClient.Close()
+}</span>
+</pre>
+		
+		<pre class="file" id="file13" style="display: none">// Package services provides implementations for GCP Vertex AI model upload operations.
+package services
+
+import (
+        "context"
+        "errors"
+        "fmt"
+        "log"
+        "time"
+
+        "cloud.google.com/go/aiplatform/apiv1/aiplatformpb"
+        gax "github.com/googleapis/gax-go/v2"
+        "github.com/googleapis/gax-go/v2/apierror"
+)
+
+// ModelUpload represents the parameters needed to upload a model to Vertex AI.
+type ModelUpload struct {
+        Name                             string
+        ModelImageURL                    string
+        ModelArtifactsBucketURI          string
+        ServiceAccountEmail              string
+        ModelPredictionInputSchemaURI    string
+        ModelPredictionOutputSchemaURI   string
+        ModelPredictionBehaviorSchemaURI string
+        PredictRoute                     string
+        HealthRoute                      string
+        Args                             []string
+        EnvVars                          map[string]string
+        Port                             int32
+}
+
+// ModelUploader interface defines operations for uploading models.
+type ModelUploader interface {
+        Upload(ctx context.Context, uploadParams ModelUpload) (string, error)
+        Close() error
+}
+
+// VertexModelUpload implements the ModelUploader interface for Vertex AI.
+type VertexModelUpload struct {
+        modelClient VertexModelClient
+        projectID   string
+        region      string
+        labels      map[string]string
+}
+
+// NewVertexModelUpload creates a new VertexModelUpload with the provided model client.
+func NewVertexModelUpload(_ context.Context, modelClient VertexModelClient, projectID, region string, labels map[string]string) *VertexModelUpload <span class="cov0" title="0">{
+        return &amp;VertexModelUpload{
+                modelClient: modelClient,
+                projectID:   projectID,
+                region:      region,
+                labels:      labels,
+        }
+}</span>
+
+// Upload uploads a model to Vertex AI and returns the model name.
+func (u *VertexModelUpload) Upload(ctx context.Context, params ModelUpload) (string, error) <span class="cov0" title="0">{
+        envVars := []*aiplatformpb.EnvVar{}
+        for name, value := range params.EnvVars </span><span class="cov0" title="0">{
+                envVars = append(envVars, &amp;aiplatformpb.EnvVar{
+                        Name:  name,
+                        Value: value,
+                })
+        }</span>
+        <span class="cov0" title="0">modelServerPort := params.Port
+        if modelServerPort == 0 </span><span class="cov0" title="0">{
+                modelServerPort = 8080
+        }</span>
+
+        <span class="cov0" title="0">modelArgs := &amp;aiplatformpb.Model{
+                DisplayName: params.Name,
+                Description: "Uploaded model for " + params.ModelImageURL,
+                ContainerSpec: &amp;aiplatformpb.ModelContainerSpec{
+                        ImageUri: params.ModelImageURL,
+                        Args:     params.Args,
+                        Env:      envVars,
+                        Ports: []*aiplatformpb.Port{
+                                {
+                                        ContainerPort: modelServerPort,
+                                },
+                        },
+                },
+                Labels:      u.labels,
+                ArtifactUri: params.ModelArtifactsBucketURI,
+        }
+
+        if params.ModelPredictionInputSchemaURI != "" </span><span class="cov0" title="0">{
+                modelArgs.PredictSchemata = &amp;aiplatformpb.PredictSchemata{
+                        // Schema for the model input
+                        InstanceSchemaUri: params.ModelPredictionInputSchemaURI,
+                        // Schema for the model output
+                        PredictionSchemaUri: params.ModelPredictionOutputSchemaURI,
+                }
+                if params.ModelPredictionBehaviorSchemaURI != "" </span><span class="cov0" title="0">{
+                        // Schema for the model inference behavior. Optional depending on the model.
+                        modelArgs.PredictSchemata.ParametersSchemaUri = params.ModelPredictionBehaviorSchemaURI
+                }</span>
+        }
+
+        <span class="cov0" title="0">if params.PredictRoute != "" </span><span class="cov0" title="0">{
+                modelArgs.ContainerSpec.PredictRoute = params.PredictRoute
+        }</span>
+        <span class="cov0" title="0">if params.HealthRoute != "" </span><span class="cov0" title="0">{
+                modelArgs.ContainerSpec.HealthRoute = params.HealthRoute
+        }</span>
+
+        <span class="cov0" title="0">modelUploadOp, err := u.modelClient.UploadModel(ctx, &amp;aiplatformpb.UploadModelRequest{
+                // TODO support non traditional / global models
+                // GCP endpoint to which the model is attached. It can be regional or global, depending on the model type.
+                Parent:         fmt.Sprintf("projects/%s/locations/%s", u.projectID, u.region),
+                ServiceAccount: params.ServiceAccountEmail,
+                Model:          modelArgs,
+        }, gax.WithTimeout(5*time.Minute))
+        if err != nil </span><span class="cov0" title="0">{
+                var apiError *apierror.APIError
+                if errors.As(err, &amp;apiError) </span><span class="cov0" title="0">{
+                        // TODO DRY up
+                        log.Printf("Model upload returned APIError details: %v\n", apiError)
+                        log.Printf("APIError reason: %v\n", apiError.Reason())
+                        log.Printf("APIError details : %v\n", apiError.Details())
+                        // If a gRPC transport was used you can extract the
+                        // google.golang.org/grpc/status.Status from the error
+                        log.Printf("APIError GRPCStatus: %+v\n", apiError.GRPCStatus())
+                        log.Printf("APIError HTTPCode: %+v\n", apiError.HTTPCode())
+                }</span>
+
+                <span class="cov0" title="0">return "", fmt.Errorf("failed to upload model: %w", err)</span>
+        }
+
+        <span class="cov0" title="0">if modelUploadOp == nil </span><span class="cov0" title="0">{
+                log.Printf("Warning: model upload operation is nil?!? This must be a mocked client. Logging error and moving on.")
+
+                return "MOCKED_MODEL_NAME", nil
+        }</span>
+
+        <span class="cov0" title="0">modelUploadResult, err := modelUploadOp.Wait(ctx, gax.WithTimeout(10*time.Minute))
+        if err != nil </span><span class="cov0" title="0">{
+                if modelUploadOp.Done() </span><span class="cov0" title="0">{
+                        log.Printf("Model upload operation completed with failure: %v\n", err)
+                }</span>
+                <span class="cov0" title="0">var apiError *apierror.APIError
+                if errors.As(err, &amp;apiError) </span><span class="cov0" title="0">{
+                        // TODO DRY up
+                        log.Printf("Model upload returned APIError details: %v\n", apiError)
+                        log.Printf("APIError reason: %v\n", apiError.Reason())
+                        log.Printf("APIError details : %v\n", apiError.Details())
+                        log.Printf("APIError help: %v\n", apiError.Details().Help)
+                        // If a gRPC transport was used you can extract the
+                        // google.golang.org/grpc/status.Status from the error
+                        log.Printf("APIError GRPCStatus: %v\n", apiError.GRPCStatus())
+                        log.Printf("APIError HTTPCode: %v\n", apiError.HTTPCode())
+                }</span>
+
+                <span class="cov0" title="0">return "", fmt.Errorf("failed to wait for model upload: %w", err)</span>
+        }
+
+        <span class="cov0" title="0">return modelUploadResult.GetModel(), nil</span>
+}
+
+// Close closes the model client.
+func (u *VertexModelUpload) Close() error <span class="cov0" title="0">{
+        if u.modelClient != nil </span><span class="cov0" title="0">{
+                if err := u.modelClient.Close(); err != nil </span><span class="cov0" title="0">{
+                        return fmt.Errorf("failed to close model client: %w", err)
+                }</span>
+        }
+
+        <span class="cov0" title="0">return nil</span>
+}
+</pre>
+		
+		</div>
+	</body>
+	<script>
+	(function() {
+		var files = document.getElementById('files');
+		var visible;
+		files.addEventListener('change', onChange, false);
+		function select(part) {
+			if (visible)
+				visible.style.display = 'none';
+			visible = document.getElementById(part);
+			if (!visible)
+				return;
+			files.value = part;
+			visible.style.display = 'block';
+			location.hash = part;
+		}
+		function onChange() {
+			select(files.value);
+			window.scrollTo(0, 0);
+		}
+		if (location.hash != "") {
+			select(location.hash.substr(1));
+		}
+		if (!visible) {
+			select("file0");
+		}
+	})();
+	</script>
+</html>
